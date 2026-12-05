@@ -60,8 +60,11 @@
   color: var(--fs-subheading-color, var(--fs-color-text-muted, rgb(0 0 0 / 54%)));
 }
 
-// Kept whole ("30 days"), so it moves under the heading rather than splitting
+// Kept whole ("30 days"), so it moves under the heading rather than splitting.
+// Inline-block, so a meta that is an element of its own (a count chip) stays
+// on the heading's line and sits on its baseline rather than breaking the line
 .fs-heading-meta {
+  display: inline-block;
   white-space: nowrap;
 }
 
@@ -95,10 +98,18 @@
 }
 
 // A heading without actions or a menu leaves no gap for them, and buttons
-// moved into the kebab leave none either
-.fs-heading-actions:empty,
+// moved into the kebab leave none either. Actions count by the buttons they
+// draw, not the template given: a template whose buttons are all hidden (or a
+// wrapper such as fs-card that hands on an empty slot) leaves none either
+.fs-heading-actions:not(:has(.fs-heading-buttons > *)),
 .fs-heading-menu:empty,
 .fs-heading-actions-moved {
+  display: none;
+}
+
+// A subheading template that draws nothing (its lines all hidden, or an empty
+// slot handed on by fs-card) takes no room under the heading
+.fs-heading-subheading:empty {
   display: none;
 }
 

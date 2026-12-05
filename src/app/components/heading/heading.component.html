@@ -53,7 +53,7 @@
       [class.fs-heading-actions-moved]="moved()">
     <!-- Its own row, so the buttons stand apart and the line's strut beside them takes no gap -->
     @if (actionsTemplate(); as given) {
-      <div class="fs-row.gap-sm">
+      <div class="fs-row.gap-sm fs-heading-buttons">
         <ng-template [ngTemplateOutlet]="given.template"></ng-template>
       </div>
     }
