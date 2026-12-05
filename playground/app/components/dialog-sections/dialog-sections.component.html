@@ -1,0 +1,54 @@
+<mat-form-field class="full-width">
+  <mat-label>Name</mat-label>
+  <input
+    matInput
+    name="name"
+    [(ngModel)]="name">
+</mat-form-field>
+
+<fs-heading [heading]="'Default'"></fs-heading>
+<mat-slide-toggle
+    name="isDefault"
+    [(ngModel)]="isDefault">
+  21 / VentiUno's default bank account
+</mat-slide-toggle>
+<div class="small">
+  Every payment of the client's ad accounts that no link or bank account rule sends elsewhere lands here
+</div>
+
+<fs-heading
+    [heading]="'Slash'"
+    [subheading]="'The Slash sub-account this bank account is'">
+</fs-heading>
+<mat-form-field class="full-width">
+  <mat-label>Slash sub-account</mat-label>
+  <mat-select
+      name="slashAccount"
+      [(ngModel)]="slashAccount">
+    <mat-option [value]="null">None</mat-option>
+    <mat-option [value]="'main'">Main · $12,400.00</mat-option>
+    <mat-option [value]="'brazil'">Brazil · $3,150.00</mat-option>
+  </mat-select>
+  <mat-hint>Its balance is read every 15 minutes</mat-hint>
+</mat-form-field>
+
+<fs-heading
+    [heading]="'Rules'"
+    [subheading]="rules() + ' ad account name patterns send their payments here'">
+  <ng-template fsHeadingActions>
+    <button
+        mat-stroked-button
+        type="button"
+        (click)="rules.set(rules() + 1)">
+      Add rule
+    </button>
+  </ng-template>
+  <fs-menu>
+    <ng-template
+        fs-menu-item
+        (click)="rules.set(0)">
+      Clear rules
+    </ng-template>
+  </fs-menu>
+</fs-heading>
+<div>Starts with "VU BR" · Contains "21BR"</div>

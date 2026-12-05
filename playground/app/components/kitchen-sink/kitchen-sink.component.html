@@ -1,0 +1,150 @@
+<div class="kitchen-sink">
+  <div class="inspector fs-column">
+    <div class="control">
+      <div class="control-label">Colour scheme</div>
+      <mat-button-toggle-group
+          [ngModel]="colorScheme()"
+          (ngModelChange)="setColorScheme($event)">
+        <mat-button-toggle value="light">Light</mat-button-toggle>
+        <mat-button-toggle value="dark">Dark</mat-button-toggle>
+        <mat-button-toggle value="system">System</mat-button-toggle>
+      </mat-button-toggle-group>
+      @if (colorScheme() === 'system') {
+        <div class="control-hint">Following the device: {{ resolvedColorScheme() }}</div>
+      }
+    </div>
+
+    <mat-form-field>
+      <mat-label>Heading</mat-label>
+      <input
+        matInput
+        [(ngModel)]="heading">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Icon</mat-label>
+      <input
+        matInput
+        [(ngModel)]="icon">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Meta</mat-label>
+      <input
+        matInput
+        [(ngModel)]="meta">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Subheading</mat-label>
+      <input
+        matInput
+        [(ngModel)]="subheading">
+    </mat-form-field>
+
+    <div class="control">
+      <div class="control-label">Top margin</div>
+      <mat-button-toggle-group [(ngModel)]="marginTopMode">
+        <mat-button-toggle value="default">Default</mat-button-toggle>
+        <mat-button-toggle value="off">Off</mat-button-toggle>
+        <mat-button-toggle value="px">Pixels</mat-button-toggle>
+      </mat-button-toggle-group>
+      <div class="control-hint">
+        @switch (marginTopMode()) {
+          @case ('default') {
+            [marginTop]="true": 20px after content, none at the top of a card
+          }
+          @case ('off') {
+            [marginTop]="false": none anywhere
+          }
+          @case ('px') {
+            [marginTop]="{{ marginTopPx() }}": that many px anywhere
+          }
+        }
+      </div>
+    </div>
+    @if (marginTopMode() === 'px') {
+      <mat-form-field>
+        <mat-label>Top margin (px)</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="marginTopPx">
+      </mat-form-field>
+    }
+
+    <mat-checkbox [(ngModel)]="titleTemplate">Heading as a template (a live count)</mat-checkbox>
+    <mat-checkbox [(ngModel)]="subheadingTemplate">Subheading as a template (two lines and a link)</mat-checkbox>
+    <mat-checkbox [(ngModel)]="button">An outline button</mat-checkbox>
+    <mat-checkbox [(ngModel)]="iconButton">An icon button</mat-checkbox>
+    <mat-checkbox [(ngModel)]="menu">A kebab menu</mat-checkbox>
+    <div class="control-hint">Last action: {{ lastAction() || 'none yet' }}</div>
+  </div>
+
+  <div class="stage ground">
+    <div class="panels">
+      <div class="panel panel-half">
+        <div class="filler">Fields above the heading</div>
+        <ng-container [ngTemplateOutlet]="sample"></ng-container>
+        <div class="filler">The section's fields</div>
+      </div>
+      <div class="panel panel-half">
+        <ng-container [ngTemplateOutlet]="sample"></ng-container>
+        <div class="filler">At the top of a card: no space above by default</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #sample>
+  <fs-heading
+      [heading]="heading()"
+      [icon]="icon()"
+      [meta]="meta()"
+      [subheading]="subheading()"
+      [marginTop]="marginTop()">
+    @if (titleTemplate()) {
+      <ng-template fsHeadingTitle>
+        {{ heading() }} <span class="subheading">{{ accounts() }} ad accounts</span>
+      </ng-template>
+    }
+    @if (subheadingTemplate()) {
+      <ng-template fsHeadingSubheading>
+        <div>{{ subheading() }}</div>
+        <div>Set by a <a href="#" (click)="$event.preventDefault(); lastAction.set('Rules link')">bank account rule</a></div>
+      </ng-template>
+    }
+    @if (button() || iconButton()) {
+      <ng-template fsHeadingActions>
+        @if (button()) {
+          <button
+              mat-stroked-button
+              type="button"
+              (click)="accounts.set(accounts() + 1); lastAction.set('Add account')">
+            Add account
+          </button>
+        }
+        @if (iconButton()) {
+          <button
+              mat-icon-button
+              type="button"
+              aria-label="Refresh"
+              (click)="lastAction.set('Refresh')">
+            <mat-icon>refresh</mat-icon>
+          </button>
+        }
+      </ng-template>
+    }
+    @if (menu()) {
+      <fs-menu>
+        <ng-template
+            fs-menu-item
+            (click)="lastAction.set('Edit')">
+          Edit
+        </ng-template>
+        <ng-template
+            fs-menu-item
+            (click)="lastAction.set('Clear')">
+          Clear
+        </ng-template>
+      </fs-menu>
+    }
+  </fs-heading>
+</ng-template>

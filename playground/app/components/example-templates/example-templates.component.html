@@ -1,0 +1,47 @@
+<div class="case-title">Last action: {{ lastAction() || 'none yet' }}</div>
+<div class="ground">
+  <div class="panel">
+    <fs-heading [icon]="'campaign'">
+      <ng-template fsHeadingTitle>
+        {{ accounts() }} ad accounts
+      </ng-template>
+      <ng-template fsHeadingMeta>{{ days() }} days</ng-template>
+      <ng-template fsHeadingSubheading>
+        <div>
+          ${{ spend().toLocaleString() }} spent, from Meta ·
+          <a
+              href="#"
+              (click)="$event.preventDefault(); lastAction.set('Spend link')">
+            how it is counted
+          </a>
+        </div>
+        @if (unassigned()) {
+          <div>{{ unassigned() }} with no client yet</div>
+        }
+      </ng-template>
+      <ng-template fsHeadingActions>
+        <button
+            mat-stroked-button
+            type="button"
+            (click)="accounts.set(accounts() + 1); unassigned.set(unassigned() + 1); lastAction.set('Add account')">
+          Add account {{ accounts() + 1 }}
+        </button>
+        <button
+            mat-icon-button
+            type="button"
+            aria-label="Last 7 or 30 days"
+            (click)="toggleDays(); lastAction.set('Window')">
+          <mat-icon>date_range</mat-icon>
+        </button>
+      </ng-template>
+      <fs-menu>
+        <ng-template
+            fs-menu-item
+            (click)="unassigned.set(0); lastAction.set('Assign all')">
+          Assign every account
+        </ng-template>
+      </fs-menu>
+    </fs-heading>
+    <div class="filler">The list of ad accounts</div>
+  </div>
+</div>

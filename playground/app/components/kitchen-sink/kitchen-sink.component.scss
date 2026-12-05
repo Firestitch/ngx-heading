@@ -1,0 +1,28 @@
+.kitchen-sink {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .kitchen-sink {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.inspector {
+  gap: 12px;
+}
+
+.control-label {
+  font-size: 12px;
+  color: var(--fs-color-text-muted);
+  margin-bottom: 6px;
+}
+
+.control-hint {
+  font-size: 12px;
+  color: var(--fs-color-text-muted);
+  margin-top: 6px;
+}

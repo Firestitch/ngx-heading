@@ -1,0 +1,69 @@
+<div class="ground">
+  <div class="panels">
+    <div class="panel-third">
+      <div class="case-title">Default, after content: 20px</div>
+      <div class="panel">
+        <div class="filler">Content above</div>
+        <fs-heading
+            [heading]="'Budget'"
+            [subheading]="'In its own currency'">
+        </fs-heading>
+        <div class="filler">The section's fields</div>
+      </div>
+    </div>
+    <div class="panel-third">
+      <div class="case-title">Default, at the top: none</div>
+      <div class="panel">
+        <fs-heading
+            [heading]="'Budget'"
+            [subheading]="'In its own currency'">
+        </fs-heading>
+        <div class="filler">The section's fields</div>
+      </div>
+    </div>
+    <div class="panel-third">
+      <div class="case-title">[marginTop]="false", after content: none</div>
+      <div class="panel">
+        <div class="filler">Content above</div>
+        <fs-heading
+            [heading]="'Budget'"
+            [subheading]="'In its own currency'"
+            [marginTop]="false">
+        </fs-heading>
+        <div class="filler">The section's fields</div>
+      </div>
+    </div>
+    <div class="panel-third">
+      <div class="case-title">[marginTop]="40", after content: 40px</div>
+      <div class="panel">
+        <div class="filler">Content above</div>
+        <fs-heading
+            [heading]="'Budget'"
+            [subheading]="'In its own currency'"
+            [marginTop]="40">
+        </fs-heading>
+        <div class="filler">The section's fields</div>
+      </div>
+    </div>
+    <div class="panel-third">
+      <div class="case-title">[marginTop]="10", at the top: 10px</div>
+      <div class="panel">
+        <fs-heading
+            [heading]="'Budget'"
+            [subheading]="'In its own currency'"
+            [marginTop]="10">
+        </fs-heading>
+        <div class="filler">The section's fields</div>
+      </div>
+    </div>
+    <div class="panel-third">
+      <div class="case-title">Two in a row: each after content</div>
+      <div class="panel">
+        <fs-heading [heading]="'Operations'"></fs-heading>
+        <div class="filler">Fields</div>
+        <fs-heading [heading]="'Budget'"></fs-heading>
+        <div class="filler">Fields</div>
+      </div>
+    </div>
+  </div>
+</div>

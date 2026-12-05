@@ -1,0 +1,54 @@
+<div class="ground">
+  <div class="ground-title">The same size as every h2</div>
+  <div class="panels">
+    <div class="panel panel-half">
+      <h2>Portal checks</h2>
+      <div class="subheading">A plain h2 and its .subheading</div>
+    </div>
+    <div class="panel panel-half">
+      <fs-heading
+          [heading]="'Portal checks'"
+          [subheading]="'An fs-heading, the same h2 underneath'">
+      </fs-heading>
+    </div>
+  </div>
+</div>
+
+<div class="clicked">Last clicked: {{ clicked() || 'nothing yet' }}</div>
+@for (width of widths; track width.span) {
+  <div class="ground">
+    <div class="ground-title">{{ width.name }}</div>
+    <div class="panels">
+      @for (text of texts; track text.name) {
+        @for (side of sides; track side.name) {
+          <div
+              class="panel"
+              [class]="'panel-' + width.span">
+            <fs-heading
+                [heading]="text.heading"
+                [icon]="'timeline'"
+                [meta]="text.meta"
+                [subheading]="text.subheading">
+              @if (side.button) {
+                <ng-template fsHeadingActions>
+                  <button
+                      mat-stroked-button
+                      type="button"
+                      (click)="clicked.set(width.name + ' · ' + text.name + ', ' + side.name)">
+                    View portal
+                  </button>
+                </ng-template>
+              }
+              @if (side.menu) {
+                <fs-menu>
+                  <ng-template fs-menu-item>Edit</ng-template>
+                </fs-menu>
+              }
+            </fs-heading>
+            <div>{{ text.name }}, {{ side.name }}</div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+}

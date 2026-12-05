@@ -1,0 +1,84 @@
+<!-- One line, never wrapped: where it has no room for the buttons beside the heading, they move into the kebab.
+  Lined up on the heading's baseline: the icon, buttons and kebab each carry a line of the heading's type at
+  their middle, so the browser sets the heading's first line level with them, whatever its font or size, and
+  lines under the heading never move it -->
+<div
+    #row
+    class="fs-row.gap-sm.align-baseline">
+  <div class="fs-row.gap-sm.align-baseline fs-heading-title">
+    @if (icon()) {
+      <span class="fs-heading-icon">
+        <mat-icon>{{ icon() }}</mat-icon>
+      </span>
+    }
+    <div class="fs-flex">
+      <div class="fs-heading-line">
+        <!-- A real h2, so the app's h2 rules give every heading the same face and size -->
+        <h2
+            #title
+            class="fs-heading-text"
+            [attr.aria-level]="ariaLevel()"
+            [id]="headingId()">
+          @if (titleTemplate(); as given) {
+            <ng-template [ngTemplateOutlet]="given.template"></ng-template>
+          } @else {
+            {{ heading() }}
+          }
+        </h2>
+        <!-- A space, not a margin, before the meta: where it starts a line of its own it sits at the heading's edge -->
+        @if (hasMeta()) {
+          {{ ' ' }}<span class="fs-heading-meta">
+            @if (metaTemplate(); as given) {
+              <ng-template [ngTemplateOutlet]="given.template"></ng-template>
+            } @else {
+              {{ meta() }}
+            }
+          </span>
+        }
+      </div>
+      @if (hasSubheading()) {
+        <div class="fs-heading-subheading">
+          @if (subheadingTemplate(); as given) {
+            <ng-template [ngTemplateOutlet]="given.template"></ng-template>
+          } @else {
+            {{ subheading() }}
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <div
+      #actions
+      class="fs-heading-actions"
+      [class.fs-heading-actions-moved]="moved()">
+    <!-- Its own row, so the buttons stand apart and the line's strut beside them takes no gap -->
+    @if (actionsTemplate(); as given) {
+      <div class="fs-row.gap-sm">
+        <ng-template [ngTemplateOutlet]="given.template"></ng-template>
+      </div>
+    }
+  </div>
+  <div
+      #menuBox
+      class="fs-heading-menu">
+    <ng-content select="fs-menu"></ng-content>
+    <!-- A kebab of the heading's own for the moved buttons, where it was given none -->
+    @if (moved() && !givenMenu()) {
+      <fs-menu [leadingItems]="movedItems()"></fs-menu>
+    }
+  </div>
+</div>
+<!-- The buttons as the kebab's entries: choosing one clicks the button itself -->
+@if (moved()) {
+  @for (action of movedActions(); track $index) {
+    <ng-template
+        fs-menu-item
+        [disabled]="action.disabled"
+        (click)="action.element.click()">
+      {{ action.label }}
+    </ng-template>
+  }
+  @if (givenMenu()) {
+    <ng-template fs-menu-divider-item></ng-template>
+  }
+}

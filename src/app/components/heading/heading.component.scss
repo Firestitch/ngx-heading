@@ -1,0 +1,125 @@
+// The heading's face, size, weight and colour are the app's h2 rules: nothing
+// here sets them, so every heading is the size of every other h2. Everything
+// else reads an --fs-heading-* token first, then the style package's shared
+// tokens, and last a literal, so an app restyles every heading from one place.
+
+// The icon, heading, actions and kebab share one line; a subheading runs under
+// the heading, beside the icon, and never moves the heading off that line. A
+// heading after content opens a new section, a gap above it; the first thing
+// in its container (the top of a card, dialog or page) has none. The
+// marginTop input overrides both on the host's own style.
+:host {
+  display: block;
+  margin-bottom: var(--fs-heading-margin-bottom, 20px);
+}
+
+:host(:not(:first-child)) {
+  margin-top: var(--fs-heading-margin-top, 20px);
+}
+
+// The h2 keeps the app's type and loses only its box: no margin (the host
+// holds the space), and no padding or border an app's own h2 rule might add.
+// Inline, so the meta runs on after it in the body's face
+:host .fs-heading-text {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.3;
+}
+
+// The icon, buttons and kebab each hold an empty line of the heading's type at
+// their middle, trimmed to its x-height, so the middle of the heading's small
+// letters is the middle of the box. The row lines that line up with the
+// heading's baseline (align-baseline), so the browser sets the heading level
+// with them from the fonts themselves. The type is the h2's own, handed over
+// by the component as --fs-heading-type, since CSS cannot read another
+// element's font
+.fs-heading-icon::before,
+.fs-heading-actions::before,
+.fs-heading-menu::before {
+  font: var(--fs-heading-type, inherit);
+  line-height: 1.3;
+  // A zero-width space: text enough to have a baseline, with no width
+  content: '\200b';
+  text-box: trim-both ex alphabetic;
+}
+
+// No line height of its own, so its lines are the heading's and the meta's and
+// the subheading starts right under the heading's own line
+.fs-heading-line {
+  line-height: 0;
+}
+
+// Secondary text beside and under the heading, a step under the body's size,
+// as the style package's subheadings are, in their colour
+.fs-heading-meta,
+.fs-heading-subheading {
+  font-size: var(--fs-heading-subheading-size, 0.85em);
+  line-height: 1.4;
+  color: var(--fs-subheading-color, var(--fs-color-text-muted, rgb(0 0 0 / 54%)));
+}
+
+// Kept whole ("30 days"), so it moves under the heading rather than splitting
+.fs-heading-meta {
+  white-space: nowrap;
+}
+
+// The first line under the heading stands off it a little; in em, so the
+// space grows and shrinks with the type
+.fs-heading-line + .fs-heading-subheading {
+  margin-top: var(--fs-heading-subheading-gap, 0.15em);
+}
+
+// The icon and heading take the line's room the buttons and kebab leave; where
+// that is under 200px the buttons move into the kebab, so the line never wraps
+.fs-heading-title {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+// The actions and the fs-menu's kebab at the line's right, centred on the
+// heading's line. No height of their own: taller than the line, they overhang
+// it rather than pushing the heading down or the subheading away
+.fs-heading-actions,
+.fs-heading-menu {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 0;
+}
+
+// The kebab's dots over the container's edge
+.fs-heading-menu {
+  margin-right: -12px;
+}
+
+// A heading without actions or a menu leaves no gap for them, and buttons
+// moved into the kebab leave none either
+.fs-heading-actions:empty,
+.fs-heading-menu:empty,
+.fs-heading-actions-moved {
+  display: none;
+}
+
+// The accent, part see-through, behind a glyph in that accent itself. The
+// accent is the app's secondary color, or its primary where it has none.
+.fs-heading-icon {
+  --fs-heading-icon-accent: var(--fs-heading-icon-color, var(--fs-color-secondary, var(--fs-color-primary, #2563eb)));
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--fs-heading-icon-radius, 10px);
+  background: color-mix(in srgb, var(--fs-heading-icon-accent) 10%, transparent);
+  color: var(--fs-heading-icon-accent);
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
