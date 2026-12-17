@@ -56,6 +56,10 @@ interface MovedAction {
  *   the default, is `--fs-heading-margin-top`, and none at all when the
  *   heading is the first thing in its container, the top of a card, dialog or
  *   page); `false` takes it away anywhere, and a number sets it in px.
+ * - It keeps the same distance from what follows it (`marginBottom`: true, the
+ *   default, is `--fs-heading-margin-bottom`); `false` takes it away, as for a
+ *   heading set beside something (an avatar) rather than above a section, and
+ *   a number sets it in px.
  */
 @Component({
   selector: 'fs-heading',
@@ -72,6 +76,7 @@ interface MovedAction {
   ],
   host: {
     '[style.margin-top]': 'marginTopStyle()',
+    '[style.margin-bottom]': 'marginBottomStyle()',
   },
 })
 export class FsHeadingComponent {
@@ -90,6 +95,12 @@ export class FsHeadingComponent {
    * container. false: none. A number: that many px, wherever it is.
    */
   public marginTop = input<boolean | number>(true);
+  /**
+   * The space below the heading. true: a section's distance from what follows
+   * (`--fs-heading-margin-bottom`). false: none, for a heading that sits
+   * beside something rather than over it. A number: that many px.
+   */
+  public marginBottom = input<boolean | number>(true);
   /**
    * Where the heading sits in the page's outline, for screen readers: 2 for a
    * section on a page under its title, 3 for one under a section's own heading.
@@ -119,6 +130,16 @@ export class FsHeadingComponent {
     }
 
     return marginTop === false ? '0px' : `${marginTop}px`;
+  });
+
+  /** null leaves the stylesheet's own rule: a section's distance from what follows */
+  public marginBottomStyle = computed(() => {
+    const marginBottom = this.marginBottom();
+    if (marginBottom === true) {
+      return null;
+    }
+
+    return marginBottom === false ? '0px' : `${marginBottom}px`;
   });
 
   /** The line has no room for the buttons beside the heading, so they are in the kebab */

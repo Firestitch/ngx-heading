@@ -6,7 +6,7 @@
 - A subheading under it, a meta beside it, an optional icon on its left.
 - Buttons and an `fs-menu` kebab at the right of its line. Where the buttons would leave the heading under 200px, they move into the kebab.
 - No line above or below it.
-- A section's distance from the content above it, none when it is the first thing in its container (the top of a card, dialog or page). `[marginTop]="false"` takes it away; a number sets it in px.
+- A section's distance from the content above it, none when it is the first thing in its container (the top of a card, dialog or page). `[marginTop]="false"` takes it away; a number sets it in px. The same distance below it, `[marginBottom]`, the same way.
 
 ```html
 <fs-heading
@@ -45,6 +45,7 @@ Each part also takes a template, which wins over its string, for live content:
 | `meta` | A word or two beside it (`fsHeadingMeta` wins) |
 | `icon` | A Material icon name, on a tile of the accent |
 | `marginTop` | `true` (default), `false`, or a number of px |
+| `marginBottom` | `true` (default), `false`, or a number of px: `false` for a heading set beside something, as a name beside an avatar |
 | `level` | The outline level for screen readers; the element stays an h2 |
 | `headingId` | The h2's id |
 | `menu` | An `fs-menu` handed on by a component that wraps this one |
