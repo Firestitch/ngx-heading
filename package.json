@@ -2,7 +2,7 @@
   "name": "@firestitch/heading",
   "title": "Heading",
   "description": "fs-heading: one section heading for every page, card and dialog. A real h2 with a subheading under it, an optional icon on its left, and buttons and a kebab at its right; heading, subheading, meta and actions take templates for dynamic content.",
-  "version": "18.0.0",
+  "version": "18.0.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/Firestitch/ngx-heading"
